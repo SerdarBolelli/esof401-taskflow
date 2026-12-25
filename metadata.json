@@ -1,0 +1,6 @@
+{
+  "name": "ESOF401 TaskFlow — Serdar Bolelli",
+  "description": "Containerized TaskFlow API and live observability dashboard with Docker, GitHub Actions, Prometheus, Grafana, and Loki for ESOF401 Final Assignment.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

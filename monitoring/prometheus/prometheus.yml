@@ -1,0 +1,24 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    course: esof401
+    student: serdar-bolelli
+    student_id: "20232022946"
+
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+scrape_configs:
+  - job_name: "taskflow-api"
+    metrics_path: /metrics
+    scrape_interval: 10s
+    static_configs:
+      - targets: ["taskflow-app:3000"]
+        labels:
+          app: taskflow-api
+          environment: local-docker
+
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]

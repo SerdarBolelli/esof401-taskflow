@@ -1,0 +1,40 @@
+groups:
+  - name: taskflow_alerts
+    interval: 30s
+    rules:
+      - alert: TaskFlowServiceDown
+        expr: up{job="taskflow-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          student_id: "20232022946"
+        annotations:
+          summary: "TaskFlow API is unreachable"
+          description: "Prometheus cannot scrape taskflow-app:3000/metrics for more than 1 minute."
+
+      - alert: HighErrorRate
+        expr: |
+          (sum(rate(taskflow_http_errors_total{status_code=~"5.."}[2m]))
+          /
+          clamp_min(sum(rate(taskflow_http_requests_total[2m])), 0.01)) > 0.05
+        for: 2m
+        labels:
+          severity: warning
+          student_id: "20232022946"
+        annotations:
+          summary: "High HTTP 5xx error rate detected on TaskFlow API"
+          description: "More than 5% of requests returned HTTP 5xx over the last 2 minutes."
+
+      - alert: SlowResponseTime
+        expr: |
+          histogram_quantile(
+            0.95,
+            sum(rate(taskflow_http_request_duration_seconds_bucket[2m])) by (le)
+          ) > 0.5
+        for: 2m
+        labels:
+          severity: warning
+          student_id: "20232022946"
+        annotations:
+          summary: "TaskFlow p95 response latency exceeded 500ms"
+          description: "The 95th percentile latency has been above 0.5s for 2 minutes."
